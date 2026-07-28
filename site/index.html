@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PrevIA — Inteligência Previdenciária | Saiba o resultado antes do juiz</title>
+<meta name="description" content="PrevIA diz, com dados reais da Justiça Federal, a chance de êxito de uma ação contra o INSS antes de ajuizar ou recorrer. Jurimetria, análise de perícia e precedentes locais.">
+<style>
+/* ============================================================
+   PrevIA — Landing Page  ·  Vix Legal
+   Self-contained. Zero dependências externas.
+   Paleta: azul-marinho/petróleo profundo + neutros + esmeralda (acento)
+   ============================================================ */
+
+/* -------- Tokens (Light) -------- */
+:root{
+  --navy-950:#071120;
+  --navy-900:#0a1a2f;
+  --navy-800:#0f2740;
+  --navy-700:#163554;
+  --petrol-700:#0e3a44;
+  --petrol-600:#125061;
+
+  --ink:#0c1826;
+  --slate-700:#33475b;
+  --slate-500:#5a6b7d;
+  --slate-400:#8394a5;
+  --line:#e3e9ef;
+  --surface:#ffffff;
+  --surface-2:#f5f8fb;
+  --surface-3:#eef3f8;
+  --bg:#f7f9fc;
+
+  --emerald:#12b981;
+  --emerald-600:#0e9f6e;
+  --emerald-700:#0a7d57;
+  --emerald-soft:rgba(18,185,129,.12);
+  --amber:#f0a500;
+
+  --on-navy:#eaf1f8;
+  --on-navy-dim:#a8bccf;
+
+  --shadow-sm:0 1px 2px rgba(9,24,42,.06), 0 1px 3px rgba(9,24,42,.05);
+  --shadow-md:0 6px 20px rgba(9,24,42,.08), 0 2px 6px rgba(9,24,42,.05);
+  --shadow-lg:0 24px 60px rgba(9,24,42,.14), 0 8px 24px rgba(9,24,42,.08);
+
+  --r-sm:8px; --r-md:14px; --r-lg:20px; --r-xl:28px;
+  --maxw:1180px;
+
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,"Helvetica Neue",sans-serif;
+  --font-display:"Segoe UI Semibold","SF Pro Display",var(--font);
+}
+
+/* -------- Tokens (Dark) -------- */
+@media (prefers-color-scheme: dark){
+  :root{
+    --ink:#eaf1f8;
+    --slate-700:#c2d0dd;
+    --slate-500:#93a6b8;
+    --slate-400:#71869a;
+    --line:#1c3048;
+    --surface:#0f2036;
+    --surface-2:#0c1b2e;
+    --surface-3:#132840;
+    --bg:#081422;
+
+    --on-navy:#eaf1f8;
+    --on-navy-dim:#9db3c8;
+
+    --emerald-soft:rgba(18,185,129,.16);
+
+    --shadow-sm:0 1px 2px rgba(0,0,0,.4);
+    --shadow-md:0 8px 24px rgba(0,0,0,.45);
+    --shadow-lg:0 28px 70px rgba(0,0,0,.6);
+  }
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font);
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+section{position:relative}
+
+/* -------- Typography helpers -------- */
+h1,h2,h3{font-family:var(--font-display);letter-spacing:-.02em;line-height:1.1;font-weight:700}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--emerald-600);
+}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--emerald);border-radius:2px;display:inline-block}
+.section-head{max-width:660px;margin:0 auto 52px;text-align:center}
+.section-head h2{font-size:clamp(1.8rem,3.4vw,2.6rem);margin:14px 0 14px}
+.section-head p{color:var(--slate-500);font-size:1.08rem}
+
+/* ============================================================
+   NAV
+   ============================================================ */
+.nav{
+  position:sticky;top:0;z-index:50;
+  backdrop-filter:saturate(160%) blur(14px);
+  background:color-mix(in srgb,var(--bg) 82%, transparent);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:11px;font-family:var(--font-display);font-weight:700;font-size:1.28rem;letter-spacing:-.02em}
+.brand .logo-mark{width:34px;height:34px;flex:none}
+.brand .prev{color:var(--ink)}
+.brand .ia{color:var(--emerald-600)}
+.nav-links{display:flex;align-items:center;gap:30px}
+.nav-links a{color:var(--slate-500);font-size:.95rem;font-weight:500;transition:color .18s}
+.nav-links a:hover{color:var(--ink)}
+.nav-cta{display:inline-flex}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  font-family:var(--font);font-weight:650;font-size:.98rem;
+  padding:13px 22px;border-radius:var(--r-md);cursor:pointer;border:1px solid transparent;
+  transition:transform .16s ease, box-shadow .18s ease, background .18s ease;
+  white-space:nowrap;
+}
+.btn:active{transform:translateY(1px)}
+.btn-primary{
+  background:linear-gradient(180deg,var(--emerald) 0%,var(--emerald-600) 100%);
+  color:#04231a;box-shadow:0 6px 18px rgba(14,159,110,.32);
+}
+.btn-primary:hover{box-shadow:0 10px 26px rgba(14,159,110,.42);transform:translateY(-1px)}
+.btn-ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{background:var(--surface-2);border-color:var(--slate-400)}
+.btn-lg{padding:16px 30px;font-size:1.05rem}
+.btn-block{width:100%}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(1100px 520px at 78% -8%, rgba(18,185,129,.12), transparent 60%),
+    radial-gradient(900px 500px at 8% 0%, rgba(18,80,97,.16), transparent 55%),
+    linear-gradient(180deg,var(--navy-950) 0%,var(--navy-900) 60%,var(--navy-800) 100%);
+  color:var(--on-navy);
+  padding:72px 0 88px;
+  border-bottom:1px solid rgba(255,255,255,.05);
+}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center}
+.hero .badge{
+  display:inline-flex;align-items:center;gap:9px;
+  background:rgba(18,185,129,.12);border:1px solid rgba(18,185,129,.28);
+  color:#9ff0d0;font-size:.82rem;font-weight:600;padding:7px 14px;border-radius:100px;margin-bottom:24px;
+}
+.hero .badge .dot{width:7px;height:7px;border-radius:50%;background:var(--emerald);box-shadow:0 0 0 4px rgba(18,185,129,.22)}
+.hero h1{
+  font-size:clamp(2.2rem,4.7vw,3.55rem);color:#fff;margin-bottom:20px;
+}
+.hero h1 .hl{color:var(--emerald);white-space:nowrap}
+.hero .sub{font-size:1.18rem;color:var(--on-navy-dim);max-width:540px;margin-bottom:32px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.hero-actions .btn-ghost{border-color:rgba(255,255,255,.18);color:#fff}
+.hero-actions .btn-ghost:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.4)}
+.hero-trust{display:flex;gap:26px;margin-top:34px;flex-wrap:wrap}
+.hero-trust .t{display:flex;flex-direction:column}
+.hero-trust .t b{font-size:1.5rem;color:#fff;font-family:var(--font-display);letter-spacing:-.02em}
+.hero-trust .t span{font-size:.82rem;color:var(--on-navy-dim)}
+
+/* Beeswarm / distribution visual */
+.viz-card{
+  background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:var(--r-xl);
+  padding:26px 26px 22px;
+  box-shadow:var(--shadow-lg);
+  backdrop-filter:blur(4px);
+}
+.viz-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.viz-head h4{font-size:.98rem;color:#fff;font-weight:650}
+.viz-head span{font-size:.76rem;color:var(--on-navy-dim)}
+.viz-sub{font-size:.8rem;color:var(--on-navy-dim);margin-bottom:20px}
+.beeswarm{width:100%;height:auto;display:block}
+.viz-legend{display:flex;gap:18px;margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,.09)}
+.viz-legend .lg{display:flex;align-items:center;gap:7px;font-size:.78rem;color:var(--on-navy-dim)}
+.viz-legend .sw{width:10px;height:10px;border-radius:3px}
+
+/* ============================================================
+   LOGO / SOURCE STRIP
+   ============================================================ */
+.strip{background:var(--surface-2);border-bottom:1px solid var(--line);padding:20px 0}
+.strip-inner{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;color:var(--slate-500);font-size:.9rem}
+.strip-inner b{color:var(--ink)}
+.strip .sep{width:5px;height:5px;border-radius:50%;background:var(--slate-400);display:inline-block}
+
+/* ============================================================
+   Generic section padding
+   ============================================================ */
+.block{padding:88px 0}
+.block.alt{background:var(--surface-2)}
+
+/* ============================================================
+   PROBLEMA
+   ============================================================ */
+.problem-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.prob{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:30px 26px;box-shadow:var(--shadow-sm);
+  border-top:3px solid var(--amber);
+}
+.prob .n{font-family:var(--font-display);font-size:.85rem;font-weight:700;color:var(--amber);letter-spacing:.1em}
+.prob h3{font-size:1.18rem;margin:12px 0 10px}
+.prob p{color:var(--slate-500);font-size:.98rem}
+
+/* ============================================================
+   SOLUÇÃO — cards
+   ============================================================ */
+.sol-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.sol{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:30px 28px;box-shadow:var(--shadow-sm);transition:transform .2s ease, box-shadow .2s ease, border-color .2s;
+  position:relative;overflow:hidden;
+}
+.sol:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:rgba(18,185,129,.4)}
+.sol .ico{
+  width:52px;height:52px;border-radius:14px;display:grid;place-items:center;
+  background:var(--emerald-soft);color:var(--emerald-600);margin-bottom:18px;
+}
+.sol .ico svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.8}
+.sol h3{font-size:1.22rem;margin-bottom:10px}
+.sol p{color:var(--slate-500);font-size:.99rem}
+.sol .tag{display:inline-block;margin-top:16px;font-size:.78rem;font-weight:600;color:var(--emerald-700);background:var(--emerald-soft);padding:5px 11px;border-radius:100px}
+
+/* ============================================================
+   NÚMEROS / PROVA
+   ============================================================ */
+.proof{
+  background:
+    radial-gradient(700px 400px at 85% 120%, rgba(18,185,129,.14), transparent 60%),
+    linear-gradient(180deg,var(--navy-900),var(--petrol-700));
+  color:var(--on-navy);padding:80px 0;
+}
+.proof .section-head h2{color:#fff}
+.proof .section-head p{color:var(--on-navy-dim)}
+.proof .eyebrow{color:#7fe9c2}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:22px}
+.stat{
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);
+  border-radius:var(--r-lg);padding:30px 26px;text-align:center;
+}
+.stat .big{font-family:var(--font-display);font-size:clamp(2.4rem,5vw,3.4rem);font-weight:800;color:var(--emerald);letter-spacing:-.03em;line-height:1}
+.stat .lbl{margin-top:12px;color:var(--on-navy-dim);font-size:.95rem}
+.recorte{
+  display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:4px;
+}
+.recorte .rc{
+  background:rgba(240,165,0,.1);border:1px solid rgba(240,165,0,.32);
+  border-radius:var(--r-lg);padding:24px 26px;display:flex;gap:18px;align-items:center;
+}
+.recorte .rc .rbig{font-family:var(--font-display);font-size:2.4rem;font-weight:800;color:var(--amber);line-height:1;letter-spacing:-.02em;flex:none}
+.recorte .rc p{color:var(--on-navy);font-size:.98rem}
+.recorte .rc p b{color:#fff}
+.proof-foot{text-align:center;margin-top:26px;font-size:.86rem;color:var(--on-navy-dim)}
+
+/* ============================================================
+   CASOS DE USO
+   ============================================================ */
+.use-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.use{
+  display:flex;gap:18px;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--r-lg);padding:26px 26px;box-shadow:var(--shadow-sm);
+}
+.use .ico{
+  width:46px;height:46px;flex:none;border-radius:12px;display:grid;place-items:center;
+  background:var(--surface-3);color:var(--petrol-600);
+}
+@media (prefers-color-scheme: dark){.use .ico{color:var(--emerald)}}
+.use .ico svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8}
+.use h3{font-size:1.1rem;margin-bottom:6px}
+.use p{color:var(--slate-500);font-size:.95rem}
+
+/* ============================================================
+   COMO FUNCIONA
+   ============================================================ */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;position:relative}
+.step{text-align:center;position:relative}
+.step .circle{
+  width:64px;height:64px;border-radius:50%;margin:0 auto 20px;
+  display:grid;place-items:center;font-family:var(--font-display);font-weight:800;font-size:1.5rem;
+  background:var(--surface);border:2px solid var(--emerald);color:var(--emerald-600);
+  box-shadow:0 0 0 6px var(--emerald-soft);position:relative;z-index:2;
+}
+.step h3{font-size:1.18rem;margin-bottom:8px}
+.step p{color:var(--slate-500);font-size:.97rem;max-width:300px;margin:0 auto}
+.steps .connector{
+  position:absolute;top:32px;left:16.66%;right:16.66%;height:2px;
+  background:linear-gradient(90deg,var(--emerald),rgba(18,185,129,.25));z-index:1;
+}
+
+/* ============================================================
+   CONFIANÇA
+   ============================================================ */
+.trust-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.trustc{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:30px 28px;box-shadow:var(--shadow-sm);
+}
+.trustc .ico{
+  width:48px;height:48px;border-radius:12px;display:grid;place-items:center;
+  background:var(--emerald-soft);color:var(--emerald-600);margin-bottom:16px;
+}
+.trustc .ico svg{width:25px;height:25px;stroke:currentColor;fill:none;stroke-width:1.7}
+.trustc h3{font-size:1.14rem;margin-bottom:9px}
+.trustc p{color:var(--slate-500);font-size:.96rem}
+
+/* ============================================================
+   CTA FINAL + FORM
+   ============================================================ */
+.cta{
+  background:
+    radial-gradient(800px 460px at 15% -20%, rgba(18,185,129,.16), transparent 60%),
+    linear-gradient(180deg,var(--navy-800),var(--navy-950));
+  color:var(--on-navy);padding:88px 0;
+}
+.cta-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.cta h2{font-size:clamp(1.9rem,3.6vw,2.7rem);color:#fff;margin-bottom:16px}
+.cta .sub{color:var(--on-navy-dim);font-size:1.1rem;margin-bottom:26px;max-width:460px}
+.cta ul{list-style:none;display:flex;flex-direction:column;gap:13px}
+.cta ul li{display:flex;gap:12px;align-items:flex-start;color:var(--on-navy);font-size:1rem}
+.cta ul li svg{width:22px;height:22px;flex:none;margin-top:2px;stroke:var(--emerald);fill:none;stroke-width:2.2}
+.form-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r-xl);
+  padding:34px 32px;box-shadow:var(--shadow-lg);
+}
+.form-card h3{font-size:1.4rem;margin-bottom:6px}
+.form-card .fsub{color:var(--slate-500);font-size:.95rem;margin-bottom:22px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:.85rem;font-weight:600;color:var(--slate-700);margin-bottom:7px}
+.field label .opt{color:var(--slate-400);font-weight:500}
+.field input{
+  width:100%;padding:13px 15px;border-radius:var(--r-md);border:1px solid var(--line);
+  background:var(--surface-2);color:var(--ink);font-family:var(--font);font-size:1rem;transition:border-color .16s, box-shadow .16s;
+}
+.field input::placeholder{color:var(--slate-400)}
+.field input:focus{outline:none;border-color:var(--emerald);box-shadow:0 0 0 3px var(--emerald-soft)}
+.form-note{font-size:.8rem;color:var(--slate-400);margin-top:14px;text-align:center}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer{background:var(--navy-950);color:var(--on-navy-dim);padding:56px 0 34px;border-top:1px solid rgba(255,255,255,.06)}
+.foot-top{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding-bottom:34px;border-bottom:1px solid rgba(255,255,255,.08)}
+.foot-brand .brand{color:#fff;margin-bottom:14px}
+.foot-brand .brand .prev{color:#fff}
+.foot-brand p{font-size:.92rem;max-width:340px;color:var(--on-navy-dim)}
+.foot-umbrella{display:inline-flex;align-items:center;gap:9px;margin-top:18px;font-size:.85rem;color:var(--on-navy-dim)}
+.foot-umbrella b{color:#fff}
+.foot-col h5{color:#fff;font-size:.82rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:14px}
+.foot-col a{display:block;color:var(--on-navy-dim);font-size:.93rem;margin-bottom:10px;transition:color .16s}
+.foot-col a:hover{color:#fff}
+.disclaimer{
+  margin-top:26px;padding:18px 22px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);
+  border-radius:var(--r-md);font-size:.85rem;color:var(--on-navy-dim);line-height:1.55;
+}
+.disclaimer b{color:#cfe0ef}
+.foot-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-top:26px;font-size:.85rem}
+.foot-bottom .lgpd{display:inline-flex;align-items:center;gap:7px;color:#7fe9c2}
+
+/* ============================================================
+   RESPONSIVO
+   ============================================================ */
+@media (max-width:960px){
+  .hero-grid,.cta-grid{grid-template-columns:1fr;gap:40px}
+  .viz-card{order:2}
+  .problem-grid,.sol-grid,.stat-grid,.trust-grid,.use-grid,.steps,.recorte{grid-template-columns:1fr}
+  .stat-grid{grid-template-columns:1fr 1fr}
+  .steps .connector{display:none}
+  .foot-top{grid-template-columns:1fr;gap:30px}
+}
+@media (max-width:640px){
+  .nav-links{display:none}
+  .block{padding:60px 0}
+  .hero{padding:52px 0 64px}
+  .stat-grid{grid-template-columns:1fr}
+  .hero-trust{gap:18px}
+  .foot-bottom{flex-direction:column;align-items:flex-start}
+  .recorte .rc{flex-direction:column;text-align:center;align-items:center}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= NAV ================= -->
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="brand" aria-label="PrevIA — página inicial">
+      <svg class="logo-mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="1" y="1" width="38" height="38" rx="10" fill="#0a1a2f"/>
+        <rect x="1.5" y="1.5" width="37" height="37" rx="9.5" stroke="#12b981" stroke-opacity=".5"/>
+        <circle cx="11" cy="27" r="2.6" fill="#12b981"/>
+        <circle cx="17" cy="21" r="2.6" fill="#3fd9a3"/>
+        <circle cx="23" cy="24" r="2.6" fill="#12b981"/>
+        <circle cx="20" cy="13" r="2.6" fill="#7fe9c2"/>
+        <circle cx="28" cy="16" r="2.6" fill="#12b981"/>
+        <path d="M11 27 L20 13 L28 16" stroke="#12b981" stroke-width="1.4" stroke-opacity=".55" stroke-linecap="round"/>
+      </svg>
+      <span><span class="prev">Prev</span><span class="ia">IA</span></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#solucao">O que faz</a>
+      <a href="#numeros">Números</a>
+      <a href="#como">Como funciona</a>
+      <a href="#confianca">Confiança</a>
+    </nav>
+    <a href="#agendar" class="btn btn-primary nav-cta">Agendar demonstração</a>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="badge"><span class="dot"></span> Dados reais da Justiça Federal · JEFs previdenciários</span>
+      <h1>Saiba o resultado <span class="hl">antes do juiz</span>.</h1>
+      <p class="sub">
+        O PrevIA mede a chance de êxito da sua ação contra o INSS — por benefício, por juízo e por perito —
+        a partir do inteiro teor de milhares de sentenças reais dos Juizados Especiais Federais.
+        Decida com dado, não no escuro.
+      </p>
+      <div class="hero-actions">
+        <a href="#agendar" class="btn btn-primary btn-lg">Agendar demonstração</a>
+        <a href="#como" class="btn btn-ghost btn-lg">Ver como funciona</a>
+      </div>
+      <div class="hero-trust">
+        <div class="t"><b>12.769</b><span>sentenças com inteiro teor</span></div>
+        <div class="t"><b>2</b><span>juizados previdenciários mapeados</span></div>
+        <div class="t"><b>MNI/CNJ</b><span>fonte oficial · LGPD</span></div>
+      </div>
+    </div>
+
+    <!-- Beeswarm / distribuição de resultados -->
+    <aside class="viz-card" aria-label="Distribuição simbólica de resultados por perito">
+      <div class="viz-head">
+        <h4>Auxílio-acidente · resultado por perito</h4>
+        <span>amostra ilustrativa</span>
+      </div>
+      <p class="viz-sub">Cada ponto é uma sentença. A perícia move a agulha.</p>
+      <svg class="beeswarm" viewBox="0 0 420 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gráfico de distribuição de decisões procedentes e improcedentes">
+        <!-- eixo -->
+        <line x1="30" y1="120" x2="400" y2="120" stroke="rgba(255,255,255,.14)" stroke-width="1"/>
+        <text x="30" y="18" fill="#7fe9c2" font-size="11" font-family="sans-serif" font-weight="600">Procedente</text>
+        <text x="30" y="234" fill="#f0a500" font-size="11" font-family="sans-serif" font-weight="600">Improcedente</text>
+        <text x="386" y="135" fill="rgba(255,255,255,.4)" font-size="9" font-family="sans-serif" text-anchor="end">perito →</text>
+        <!-- swarm superior (procedente) -->
+        <g fill="#12b981">
+          <circle cx="52" cy="96" r="4"/><circle cx="60" cy="78" r="4"/><circle cx="68" cy="104" r="4"/>
+          <circle cx="70" cy="60" r="4"/><circle cx="86" cy="88" r="4"/><circle cx="96" cy="70" r="4"/>
+          <circle cx="104" cy="98" r="4"/><circle cx="120" cy="54" r="4"/><circle cx="128" cy="84" r="4"/>
+          <circle cx="150" cy="72" r="4"/><circle cx="158" cy="100" r="4"/><circle cx="176" cy="66" r="4"/>
+          <circle cx="196" cy="90" r="4"/><circle cx="214" cy="76" r="4"/><circle cx="240" cy="102" r="4"/>
+          <circle cx="262" cy="86" r="4"/><circle cx="300" cy="98" r="4"/>
+        </g>
+        <g fill="#3fd9a3">
+          <circle cx="44" cy="112" r="4"/><circle cx="112" cy="110" r="4"/><circle cx="184" cy="108" r="4"/>
+          <circle cx="228" cy="110" r="4"/>
+        </g>
+        <!-- swarm inferior (improcedente — mais denso: perícia manda) -->
+        <g fill="#f0a500">
+          <circle cx="230" cy="140" r="4"/><circle cx="244" cy="158" r="4"/><circle cx="256" cy="134" r="4"/>
+          <circle cx="264" cy="176" r="4"/><circle cx="272" cy="150" r="4"/><circle cx="282" cy="132" r="4"/>
+          <circle cx="288" cy="188" r="4"/><circle cx="296" cy="164" r="4"/><circle cx="304" cy="146" r="4"/>
+          <circle cx="312" cy="178" r="4"/><circle cx="320" cy="134" r="4"/><circle cx="326" cy="160" r="4"/>
+          <circle cx="334" cy="190" r="4"/><circle cx="340" cy="148" r="4"/><circle cx="348" cy="172" r="4"/>
+          <circle cx="356" cy="136" r="4"/><circle cx="360" cy="182" r="4"/><circle cx="368" cy="156" r="4"/>
+          <circle cx="376" cy="196" r="4"/><circle cx="382" cy="140" r="4"/><circle cx="388" cy="168" r="4"/>
+          <circle cx="210" cy="152" r="4"/><circle cx="222" cy="174" r="4"/><circle cx="198" cy="138" r="4"/>
+          <circle cx="342" cy="204" r="4"/><circle cx="318" cy="206" r="4"/>
+        </g>
+      </svg>
+      <div class="viz-legend">
+        <span class="lg"><span class="sw" style="background:#12b981"></span> Procedente</span>
+        <span class="lg"><span class="sw" style="background:#f0a500"></span> Improcedente</span>
+        <span class="lg" style="margin-left:auto">67% negam por laudo</span>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ================= SOURCE STRIP ================= -->
+<div class="strip">
+  <div class="wrap strip-inner">
+    <span>Base construída sobre</span>
+    <b>12.769 sentenças de inteiro teor</b><span class="sep"></span>
+    <b>12.321 ações contra o INSS</b><span class="sep"></span>
+    <b>coleta por via autorizada MNI/CNJ</b><span class="sep"></span>
+    <b>conformidade LGPD</b>
+  </div>
+</div>
+
+<!-- ================= 2. O PROBLEMA ================= -->
+<section class="block" id="problema">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">O problema</span>
+      <h2>Hoje você ajuíza no escuro</h2>
+      <p>O previdenciarista decide sem enxergar como o próprio juízo vem decidindo — e a informação que mais importa é justamente a que não está em base pública.</p>
+    </div>
+    <div class="problem-grid">
+      <article class="prob">
+        <span class="n">01</span>
+        <h3>Você não sabe como o juízo decide</h3>
+        <p>Cada vara tem sua tendência por benefício. Sem consolidar o inteiro teor, você aposta na média nacional — que não é a do seu juízo.</p>
+      </article>
+      <article class="prob">
+        <span class="n">02</span>
+        <h3>A perícia define — e você não conhece o perito</h3>
+        <p>O laudo decide a causa antes da sentença. Entrar na audiência sem saber o histórico do perito é entrar sem estratégia.</p>
+      </article>
+      <article class="prob">
+        <span class="n">03</span>
+        <h3>Precedente de 1º grau não existe em base pública</h3>
+        <p>Sentenças de JEF raramente são indexadas. O precedente local, o que realmente convence o juízo, fica invisível na hora de peticionar.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3. A SOLUÇÃO ================= -->
+<section class="block alt" id="solucao">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">A solução</span>
+      <h2>O que o PrevIA faz por você</h2>
+      <p>Transforma milhares de sentenças em inteligência acionável: onde estão suas chances, quem decide e por quê.</p>
+    </div>
+    <div class="sol-grid">
+      <article class="sol">
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.5-4.5"/></svg></div>
+        <h3>Busca semântica de sentenças</h3>
+        <p>Pergunte em linguagem natural — "auxílio-acidente por perda auditiva negado por perícia" — e receba as sentenças do próprio juizado na exata matéria, com o inteiro teor.</p>
+        <span class="tag">Linguagem natural</span>
+      </article>
+      <article class="sol">
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+        <h3>Jurimetria por benefício, juízo e perito</h3>
+        <p>Chance de êxito segmentada: qual benefício vinga em qual vara, e como cada perito costuma concluir. O padrão que a intuição não vê, o dado mostra.</p>
+        <span class="tag">Taxa de êxito segmentada</span>
+      </article>
+      <article class="sol">
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3h6l1 4H8l1-4zM6 7h12l-1.5 13.5A1.5 1.5 0 0115 22H9a1.5 1.5 0 01-1.5-1.3L6 7z"/><path d="M10 12h4"/></svg></div>
+        <h3>Análise da perícia</h3>
+        <p>CID, conclusão pericial e presença (ou ausência) de sequela e redução de capacidade, extraídos do laudo. Saiba onde o laudo derruba a ação — antes de ajuizar.</p>
+        <span class="tag">CID · conclusão · sequela</span>
+      </article>
+      <article class="sol">
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8l7-5 7 5"/><path d="M5 8v8l7 5 7-5V8"/></svg></div>
+        <h3>Motivo das negativas</h3>
+        <p>O PrevIA classifica por que as ações são improcedentes. Quando o motivo nº 1 é "perícia sem incapacidade", você já sabe onde vencer ou desistir.</p>
+        <span class="tag">Improcedências classificadas</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 4. NÚMEROS / PROVA ================= -->
+<section class="proof" id="numeros">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">A prova</span>
+      <h2>Números reais, não promessas</h2>
+      <p>Toda a base é auditável, agregada e anonimizada. O que impressiona não é o marketing — são os dados.</p>
+    </div>
+    <div class="stat-grid">
+      <div class="stat"><div class="big">12.769</div><div class="lbl">sentenças com inteiro teor</div></div>
+      <div class="stat"><div class="big">12.321</div><div class="lbl">ações contra o INSS</div></div>
+      <div class="stat"><div class="big">2</div><div class="lbl">juizados previdenciários</div></div>
+    </div>
+    <div class="recorte">
+      <div class="rc">
+        <span class="rbig">330</span>
+        <p><b>negativas em auxílio-acidente</b> — recorte com sinal claro: 67% caem por perícia (sem sequela ou sequela sem redução de capacidade).</p>
+      </div>
+      <div class="rc">
+        <span class="rbig">2 em 3</span>
+        <p>improcedências de auxílio-acidente têm origem no <b>laudo</b>, não no direito. O motivo nº 1 das improcedências no geral é <b>perícia sem incapacidade</b>.</p>
+      </div>
+    </div>
+    <p class="proof-foot">Números da base atual do PrevIA · atualização contínua conforme novas sentenças são publicadas.</p>
+  </div>
+</section>
+
+<!-- ================= 5. CASOS DE USO ================= -->
+<section class="block" id="casos">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Casos de uso</span>
+      <h2>Onde o PrevIA muda sua decisão</h2>
+      <p>Do primeiro atendimento ao recurso — o dado certo, no momento certo.</p>
+    </div>
+    <div class="use-grid">
+      <article class="use">
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21a9 9 0 100-18 9 9 0 000 18z"/><path d="M12 8v4l3 2"/></svg></div>
+        <div><h3>Viabilidade pré-ajuizamento</h3><p>Antes de assinar a procuração, veja a chance real do benefício naquele juízo. Aceite o caso que vinga; oriente o cliente no que não vinga.</p></div>
+      </article>
+      <article class="use">
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 4v5c0 4-3 7-7 9-4-2-7-5-7-9V7l7-4z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <div><h3>Estratégia pericial</h3><p>Conheça o histórico do perito e o padrão de conclusões antes da audiência. Prepare quesitos e assistência técnica onde o laudo costuma decidir.</p></div>
+      </article>
+      <article class="use">
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13a0 0 0 010 0H7a1 1 0 01-1-1V4a1 1 0 011-1z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg></div>
+        <div><h3>Precedentes para a petição</h3><p>Cite sentenças do próprio juizado na exata matéria. Petição ancorada no que aquele juízo já decidiu pesa mais que teses genéricas.</p></div>
+      </article>
+      <article class="use">
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V6a2 2 0 012-2h9l5 5v11a0 0 0 010 0H6a2 2 0 01-2-2z"/><path d="M8 14l3 3 5-6"/></svg></div>
+        <div><h3>Base para recurso</h3><p>Quando o juiz decide contra o laudo favorável, identifique os casos análogos e construa a fundamentação do recurso sobre precedente concreto.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 6. COMO FUNCIONA ================= -->
+<section class="block alt" id="como">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Como funciona</span>
+      <h2>Do tema ao panorama em três passos</h2>
+      <p>Sem planilha, sem raspagem manual, sem esperar. Você pergunta; o PrevIA cruza milhares de decisões.</p>
+    </div>
+    <div class="steps">
+      <div class="connector" aria-hidden="true"></div>
+      <div class="step">
+        <div class="circle">1</div>
+        <h3>Você consulta</h3>
+        <p>Descreva o caso por tema, benefício ou perito — em linguagem natural, do jeito que você pensaria a tese.</p>
+      </div>
+      <div class="step">
+        <div class="circle">2</div>
+        <h3>O PrevIA cruza os dados</h3>
+        <p>Milhares de sentenças de inteiro teor são varridas: resultado, motivo, CID, conclusão pericial e juízo.</p>
+      </div>
+      <div class="step">
+        <div class="circle">3</div>
+        <h3>Você recebe o panorama</h3>
+        <p>Chance de êxito, motivos das negativas e os precedentes locais — prontos para embasar a decisão e a petição.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 7. CONFIANÇA ================= -->
+<section class="block" id="confianca">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Confiança</span>
+      <h2>Dado sério, origem verificável</h2>
+      <p>Inteligência é só útil quando a fonte é confiável. A do PrevIA é oficial e conforme.</p>
+    </div>
+    <div class="trust-grid">
+      <article class="trustc">
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 4v5c0 4-3 7-7 9-4-2-7-5-7-9V7l7-4z"/></svg></div>
+        <h3>Fonte oficial (MNI/CNJ)</h3>
+        <p>Sentenças coletadas por via autorizada — o Modelo Nacional de Interoperabilidade do CNJ. Nada de raspagem irregular; origem rastreável.</p>
+      </article>
+      <article class="trustc">
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg></div>
+        <h3>Conformidade LGPD</h3>
+        <p>Estatísticas agregadas e anonimizadas. Dado pessoal sensível só é tratado onde há vínculo e base legal — nunca exposto no produto.</p>
+      </article>
+      <article class="trustc">
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 11-3-6.7M21 4v4h-4"/></svg></div>
+        <h3>Atualização contínua</h3>
+        <p>A base cresce à medida que novas sentenças são publicadas. Seu panorama reflete o juízo de hoje, não o retrato de um ano atrás.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 8. CTA FINAL + FORM ================= -->
+<section class="cta" id="agendar">
+  <div class="wrap cta-grid">
+    <div class="cta-copy">
+      <span class="eyebrow" style="color:#7fe9c2">Demonstração ao vivo</span>
+      <h2>Veja a busca real sobre as 12.769 sentenças</h2>
+      <p class="sub">Em 20 minutos, rodamos ao vivo uma consulta do seu interesse e mostramos a chance de êxito, os motivos das negativas e os precedentes do seu juízo.</p>
+      <ul>
+        <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Demo com um caso real do seu dia a dia</li>
+        <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Sem compromisso e sem instalação</li>
+        <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Resposta em até 1 dia útil</li>
+      </ul>
+    </div>
+
+    <div class="form-card">
+      <h3>Agendar demonstração</h3>
+      <p class="fsub">Deixe seu contato — retornamos para marcar o melhor horário.</p>
+      <form onsubmit="return false" novalidate>
+        <div class="field">
+          <label for="nome">Nome</label>
+          <input id="nome" type="text" name="nome" placeholder="Seu nome completo" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="contato">E-mail ou WhatsApp</label>
+          <input id="contato" type="text" name="contato" placeholder="voce@escritorio.com ou (00) 90000-0000" autocomplete="email">
+        </div>
+        <div class="field">
+          <label for="oab">OAB <span class="opt">(opcional)</span></label>
+          <input id="oab" type="text" name="oab" placeholder="Ex.: OAB/ES 12.345">
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg btn-block">Agendar demonstração</button>
+        <p class="form-note">Ao enviar, você concorda em ser contatado sobre a demonstração. Seus dados não são compartilhados.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 9. RODAPÉ ================= -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <div class="brand">
+          <svg class="logo-mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="1" y="1" width="38" height="38" rx="10" fill="#0f2740"/>
+            <rect x="1.5" y="1.5" width="37" height="37" rx="9.5" stroke="#12b981" stroke-opacity=".5"/>
+            <circle cx="11" cy="27" r="2.6" fill="#12b981"/><circle cx="17" cy="21" r="2.6" fill="#3fd9a3"/>
+            <circle cx="23" cy="24" r="2.6" fill="#12b981"/><circle cx="20" cy="13" r="2.6" fill="#7fe9c2"/>
+            <circle cx="28" cy="16" r="2.6" fill="#12b981"/>
+            <path d="M11 27 L20 13 L28 16" stroke="#12b981" stroke-width="1.4" stroke-opacity=".55" stroke-linecap="round"/>
+          </svg>
+          <span><span class="prev">Prev</span><span class="ia">IA</span></span>
+        </div>
+        <p>Inteligência previdenciária que mede a chance de êxito de ações contra o INSS a partir do inteiro teor de sentenças reais da Justiça Federal.</p>
+        <span class="foot-umbrella">Um produto <b>Vix Legal</b></span>
+      </div>
+      <div class="foot-col">
+        <h5>Produto</h5>
+        <a href="#solucao">O que faz</a>
+        <a href="#numeros">Números</a>
+        <a href="#como">Como funciona</a>
+        <a href="#confianca">Confiança</a>
+      </div>
+      <div class="foot-col">
+        <h5>Contato</h5>
+        <a href="#agendar">Agendar demonstração</a>
+        <a href="mailto:contato@vixlegal.com.br">contato@vixlegal.com.br</a>
+        <a href="#top">Voltar ao topo</a>
+      </div>
+    </div>
+
+    <div class="disclaimer">
+      <b>Aviso importante.</b> O PrevIA é uma ferramenta de apoio à decisão. As estimativas de êxito são baseadas em dados
+      históricos agregados e anonimizados e <b>não constituem garantia de resultado nem substituem a análise jurídica</b>
+      do advogado responsável. Cada caso é único; a decisão final é sempre profissional. Números apresentados referem-se à base atual e podem variar.
+    </div>
+
+    <div class="foot-bottom">
+      <span>© 2026 Vix Legal · PrevIA — Inteligência Previdenciária. Todos os direitos reservados.</span>
+      <span class="lgpd">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l7 4v5c0 4-3 7-7 9-4-2-7-5-7-9V7l7-4z"/></svg>
+        Conformidade LGPD · fonte oficial MNI/CNJ
+      </span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
