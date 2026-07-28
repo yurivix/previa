@@ -1,0 +1,42 @@
+[
+ {
+  "juiz": "Paulo Gonçalves De Oliveira Filho",
+  "total": 4802,
+  "exito": 26,
+  "proc": 15,
+  "parcial": 10,
+  "improc": 41
+ },
+ {
+  "juiz": "Savio Soares Klein",
+  "total": 4104,
+  "exito": 29,
+  "proc": 17,
+  "parcial": 12,
+  "improc": 42
+ },
+ {
+  "juiz": "Rogerio Moreira Alves",
+  "total": 1809,
+  "exito": 31,
+  "proc": 18,
+  "parcial": 13,
+  "improc": 46
+ },
+ {
+  "juiz": "Alvaro Simoes Maestrini",
+  "total": 1532,
+  "exito": 21,
+  "proc": 13,
+  "parcial": 8,
+  "improc": 44
+ },
+ {
+  "juiz": "Lilian Mara De Souza Ferreira",
+  "total": 516,
+  "exito": 39,
+  "proc": 23,
+  "parcial": 15,
+  "improc": 32
+ }
+]

@@ -1,0 +1,200 @@
+[
+ {
+  "cod": "14809",
+  "nome": "Benefício por Incapacidade",
+  "total": 2201,
+  "exito": 33,
+  "concedido": 467,
+  "negado": 937,
+  "extinto": 425
+ },
+ {
+  "cod": "11946",
+  "nome": "BPC Deficiente",
+  "total": 2083,
+  "exito": 36,
+  "concedido": 493,
+  "negado": 871,
+  "extinto": 500
+ },
+ {
+  "cod": "15222",
+  "nome": "Revisão (art.29,II)",
+  "total": 919,
+  "exito": 0,
+  "concedido": 8,
+  "negado": 908,
+  "extinto": 3
+ },
+ {
+  "cod": "14772",
+  "nome": "Aposent. Invalidez",
+  "total": 895,
+  "exito": 35,
+  "concedido": 213,
+  "negado": 393,
+  "extinto": 158
+ },
+ {
+  "cod": "6118",
+  "nome": "RMI/Revisão",
+  "total": 658,
+  "exito": 66,
+  "concedido": 359,
+  "negado": 180,
+  "extinto": 77
+ },
+ {
+  "cod": "14808",
+  "nome": "Aposent. Rural",
+  "total": 512,
+  "exito": 45,
+  "concedido": 162,
+  "negado": 195,
+  "extinto": 75
+ },
+ {
+  "cod": "6107",
+  "nome": "Auxílio-Acidente",
+  "total": 496,
+  "exito": 37,
+  "concedido": 117,
+  "negado": 197,
+  "extinto": 105
+ },
+ {
+  "cod": "6098",
+  "nome": "Aposent. Tempo Contrib.",
+  "total": 477,
+  "exito": 86,
+  "concedido": 184,
+  "negado": 28,
+  "extinto": 152
+ },
+ {
+  "cod": "6104",
+  "nome": "Aposent. Idade Rural",
+  "total": 440,
+  "exito": 78,
+  "concedido": 250,
+  "negado": 68,
+  "extinto": 78
+ },
+ {
+  "cod": "6101",
+  "nome": "Aposent. Invalidez",
+  "total": 325,
+  "exito": 42,
+  "concedido": 112,
+  "negado": 150,
+  "extinto": 28
+ },
+ {
+  "cod": "6097",
+  "nome": "Aposent. Idade Urbana",
+  "total": 315,
+  "exito": 62,
+  "concedido": 167,
+  "negado": 99,
+  "extinto": 27
+ },
+ {
+  "cod": "6120",
+  "nome": "RMI",
+  "total": 226,
+  "exito": 59,
+  "concedido": 100,
+  "negado": 68,
+  "extinto": 37
+ },
+ {
+  "cod": "6095",
+  "nome": "cod 6095",
+  "total": 208,
+  "exito": 36,
+  "concedido": 62,
+  "negado": 107,
+  "extinto": 23
+ },
+ {
+  "cod": "6123",
+  "nome": "cod 6123",
+  "total": 180,
+  "exito": 1,
+  "concedido": 2,
+  "negado": 177,
+  "extinto": 0
+ },
+ {
+  "cod": "6138",
+  "nome": "cod 6138",
+  "total": 169,
+  "exito": 51,
+  "concedido": 66,
+  "negado": 61,
+  "extinto": 28
+ },
+ {
+  "cod": "11947",
+  "nome": "BPC Idoso",
+  "total": 163,
+  "exito": 42,
+  "concedido": 42,
+  "negado": 57,
+  "extinto": 51
+ },
+ {
+  "cod": "11943",
+  "nome": "cod 11943",
+  "total": 154,
+  "exito": 1,
+  "concedido": 2,
+  "negado": 152,
+  "extinto": 0
+ },
+ {
+  "cod": "14828",
+  "nome": "cod 14828",
+  "total": 135,
+  "exito": 59,
+  "concedido": 68,
+  "negado": 46,
+  "extinto": 16
+ },
+ {
+  "cod": "12399",
+  "nome": "Aposent. Híbrida",
+  "total": 132,
+  "exito": 86,
+  "concedido": 92,
+  "negado": 14,
+  "extinto": 20
+ },
+ {
+  "cod": "6109",
+  "nome": "Aposent. Invalidez (perm.)",
+  "total": 115,
+  "exito": 21,
+  "concedido": 18,
+  "negado": 64,
+  "extinto": 24
+ },
+ {
+  "cod": "14827",
+  "nome": "cod 14827",
+  "total": 107,
+  "exito": 82,
+  "concedido": 24,
+  "negado": 5,
+  "extinto": 66
+ },
+ {
+  "cod": "14773",
+  "nome": "cod 14773",
+  "total": 106,
+  "exito": 53,
+  "concedido": 42,
+  "negado": 37,
+  "extinto": 15
+ }
+]
