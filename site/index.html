@@ -295,17 +295,26 @@
     var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting})){io.disconnect();animate()}},{threshold:.2});
     io.observe(proof);
   }
+  // Endpoint do formulário. Cole aqui a URL do Formspree (https://formspree.io/f/XXXX)
+  // ou do Web3Forms (https://api.web3forms.com/submit) — ver docs/FORM_BACKEND.md.
+  // Vazio = a landing só valida e confirma, sem enviar (útil antes de plugar o CRM).
+  var LEAD_ENDPOINT="";
   var form=document.getElementById("lead-form");
   if(form){form.addEventListener("submit",function(e){
     e.preventDefault();
-    if(form.website.value)return;
-    var note=document.getElementById("lead-note");
-    var nome=form.nome.value.trim(),contato=form.contato.value.trim();
+    if(form.website.value)return; // honeypot
+    var note=document.getElementById("lead-note"),btn=document.getElementById("lead-btn");
+    var nome=form.nome.value.trim(),contato=form.contato.value.trim(),oab=form.oab.value.trim();
     var okMail=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(contato);
     var okTel=/\d{8,}/.test(contato.replace(/\D/g,""));
     if(!nome||!(okMail||okTel)){note.textContent="Preencha o nome e um e-mail ou WhatsApp válido.";note.style.color="var(--inss-solid)";return}
-    var btn=document.getElementById("lead-btn");btn.textContent="Recebido — entraremos em contato";btn.disabled=true;btn.style.opacity=".85";btn.style.cursor="default";
-    note.textContent="Retornaremos em até 1 dia útil.";note.style.color="var(--green)";
+    function sucesso(){btn.textContent="Recebido — entraremos em contato";btn.disabled=true;btn.style.opacity=".85";btn.style.cursor="default";note.textContent="Retornaremos em até 1 dia útil.";note.style.color="var(--green)"}
+    if(!LEAD_ENDPOINT){sucesso();return} // sem backend: só confirma
+    btn.disabled=true;btn.textContent="Enviando…";note.textContent="";
+    fetch(LEAD_ENDPOINT,{method:"POST",headers:{"Accept":"application/json","Content-Type":"application/json"},
+      body:JSON.stringify({nome:nome,contato:contato,oab:oab,origem:"landing PrevIA"})})
+     .then(function(r){if(!r.ok)throw 0;sucesso()})
+     .catch(function(){btn.disabled=false;btn.textContent="Agendar demonstração";note.textContent="Não foi possível enviar agora. Tente novamente ou escreva para contato@vixlegal.com.br.";note.style.color="var(--inss-solid)"});
   })}
 })();
 </script>
