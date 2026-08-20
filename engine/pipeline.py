@@ -16,6 +16,7 @@ import checklist
 import coorte
 import excel
 import ficha
+import juiz
 import padroes
 import taxas
 import termos
@@ -29,6 +30,7 @@ def rodar(origem_id: str, assunto: str, desde: str | None,
     taxas.executar(fid)
     ficha.executar(fid)
     checklist.executar(fid)
+    juiz.executar(fid)
     if com_excel:
         excel.executar(fid)
     return fid
