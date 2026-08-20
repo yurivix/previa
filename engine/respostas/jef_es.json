@@ -1,5 +1,5 @@
 {
-  "_leia": "Base de respostas do checklist. As objecoes e os percentuais sao medidos; as PROVIDENCIAS abaixo sao juizo juridico e nascem como 'rascunho'. Revise e troque status para 'validado' — o checklist marca visualmente o que ainda nao foi revisado.",
+  "_leia": "Base de respostas do checklist. As objecoes e os percentuais sao medidos; as PROVIDENCIAS abaixo sao juizo juridico e nascem como 'rascunho'. Revise e troque status para 'validado' — o checklist marca visualmente o que ainda nao foi revisado. O campo `sinais` alimenta o auditor de peticao: sao marcas de que a peca ja enfrenta aquela objecao. Em eixo com `inverso`, encontrar o sinal e' alerta, nao resposta.",
   "eixos": [
     {
       "id": "laudo-particular",
@@ -21,6 +21,19 @@
         "Indicar assistente técnico para acompanhar o ato pericial (art. 465, §1º, II, CPC).",
         "Impugnar o laudo com pedido de esclarecimento fundamentado (art. 477, §2º, CPC) — impugnação genérica não sustenta.",
         "Não estruturar a tese sobre o laudo particular: ele entra como reforço, nunca como prova principal."
+      ],
+      "sinais": [
+        "assistente tecnico",
+        "quesito",
+        "quesitos complementares",
+        "impugnacao ao laudo",
+        "impugno o laudo",
+        "esclarecimento do perito",
+        "art 465",
+        "artigo 465",
+        "art 477",
+        "artigo 477",
+        "complementacao do laudo"
       ]
     },
     {
@@ -39,6 +52,18 @@
         "Descrever a atividade habitual de forma concreta: CBO, PPP, CTPS, contrato, declaração do empregador, rotina real de esforço.",
         "Correlacionar explicitamente cada limitação do laudo com uma exigência da função.",
         "Formular quesito que pergunte sobre a atividade específica exercida, não sobre capacidade laborativa genérica."
+      ],
+      "sinais": [
+        "atividade habitual",
+        "cbo",
+        "ppp",
+        "perfil profissiografico",
+        "ctps",
+        "funcao exercida",
+        "esforco fisico",
+        "rotina de trabalho",
+        "declaracao do empregador",
+        "atividade laboral exercida"
       ]
     },
     {
@@ -55,6 +80,16 @@
         "Pedido subsidiário de restabelecimento por período determinado, entre a cessação/DER e a data de recuperação estimada — 30,7% dos casos com laudo 'sem incapacidade atual' ainda são procedentes por essa via.",
         "Pedido subsidiário de auxílio-acidente quando houver sequela consolidada que reduza a capacidade.",
         "Quesitar a DII e o termo final do período de incapacidade, mesmo quando não há incapacidade atual."
+      ],
+      "sinais": [
+        "periodo preterito",
+        "pedido subsidiario",
+        "subsidiariamente",
+        "incapacidade preterita",
+        "dii",
+        "data de inicio da incapacidade",
+        "restabelecimento desde",
+        "auxilio acidente"
       ]
     },
     {
@@ -72,6 +107,16 @@
         "Cumular desde a inicial: aposentadoria por incapacidade permanente e, subsidiariamente, auxílio por incapacidade temporária.",
         "Para a permanente, instruir o esgotamento terapêutico e a irreversibilidade — enquanto houver tratamento disponível, o juízo trata como temporária.",
         "Trazer idade, escolaridade e histórico laboral para a análise de reinserção no mercado (Súmula 47 da TNU)."
+      ],
+      "sinais": [
+        "sumula 47",
+        "reinsercao",
+        "mercado de trabalho",
+        "esgotamento terapeutico",
+        "irreversivel",
+        "escolaridade",
+        "idade avancada",
+        "condicoes pessoais"
       ]
     },
     {
@@ -86,6 +131,12 @@
       "providencias": [
         "Quesitar expressamente se a sequela é consolidada e se reduz a capacidade para a atividade habitualmente exercida.",
         "Documentar a atividade anterior ao acidente e o esforço que ela exige, para que a redução seja aferível."
+      ],
+      "sinais": [
+        "sequela",
+        "reducao da capacidade",
+        "consolidada",
+        "atividade habitual"
       ]
     },
     {
@@ -106,6 +157,16 @@
         "Comprovar o prazo: impedimento de longo prazo exige efeitos por pelo menos 2 anos (art. 20, §10, Lei 8.742/93).",
         "Requerer estudo social e quesitar o perito sobre participação social, não apenas sobre capacidade laborativa.",
         "A conclusão do laudo médico não discrimina resultado neste assunto (lift 0,99): investir a instrução no eixo social."
+      ],
+      "sinais": [
+        "barreiras",
+        "impedimento de longo prazo",
+        "estudo social",
+        "pericia social",
+        "participacao social",
+        "assistente social",
+        "impedimentos de longo prazo",
+        "dois anos"
       ]
     },
     {
@@ -125,7 +186,14 @@
         "Não é caso de instrução: nenhuma prova reverte. Metade das derrotas em RMI equivalência é este bloco.",
         "Triar a carteira por esse fundamento e separar o que ainda comporta outra tese de revisão (RMI por outro critério, tempo especial, salários não computados).",
         "Reavaliar o custo de manter processos em curso apoiados exclusivamente nessa tese."
-      ]
+      ],
+      "sinais": [
+        "revisao da vida toda",
+        "vida toda",
+        "tema 1102",
+        "salarios de contribuicao anteriores a julho de 1994"
+      ],
+      "inverso": true
     },
     {
       "id": "bpc-miserabilidade",
@@ -141,6 +209,15 @@
         "Ainda assim instruir a renda desde a inicial: CadÚnico atualizado, composição familiar, deduções de despesa médica continuada.",
         "Inscrição no Bolsa Família aparece em 55% das vitórias contra 19% das derrotas — juntar quando houver.",
         "Enfrentar o critério do decreto/portaria vigente na data do requerimento administrativo, não na do ajuizamento."
+      ],
+      "sinais": [
+        "cadunico",
+        "cadastro unico",
+        "renda per capita",
+        "bolsa familia",
+        "composicao familiar",
+        "despesas medicas",
+        "grupo familiar"
       ]
     }
   ]

@@ -84,6 +84,16 @@ create table if not exists checklist_item (
   primary key (ficha_id, eixo)
 );
 
+create table if not exists eixo_juiz (
+  ficha_id   text not null,
+  magistrado text not null,
+  eixo       text not null,
+  n_derrotas integer,
+  n_uso      integer,
+  pct        real,
+  primary key (ficha_id, magistrado, eixo)
+);
+
 create table if not exists alerta (
   ficha_id  text not null,
   estagio   text not null,

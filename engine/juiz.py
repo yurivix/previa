@@ -122,6 +122,19 @@ def executar(ficha_id: str) -> None:
             if any(p in fund for p in e["_padroes"]):
                 uso[m][e["id"]] += 1
 
+    db.limpar(con, "eixo_juiz", ficha_id)
+    for m in juizes:
+        for e in eixos:
+            d = derrotas[m]
+            if not d:
+                continue
+            n_uso = uso[m].get(e["id"], 0)
+            con.execute(
+                "insert or replace into eixo_juiz (ficha_id, magistrado, eixo, "
+                "n_derrotas, n_uso, pct) values (?,?,?,?,?,?)",
+                (ficha_id, m, e["id"], d, n_uso, round(100.0 * n_uso / d, 1)))
+    con.commit()
+
     n_total = sum(total.values())
     g_total = sum(ganhos.values())
 

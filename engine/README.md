@@ -66,6 +66,19 @@ resultado. `taxas.py` levanta alerta e `ficha.py` remove da tabela. Foi assim
 que apareceu `sexo_autor='D'` (381 linhas em `analise`, sem idade, quase todas
 procedentes) — defeito do coletor de perfil, não efeito.
 
+## O auditor de peça não usa LLM — de propósito
+
+Ele procura **sinais de resposta** curados por eixo ("assistente técnico",
+"estudo social", "CadÚnico") e diz exatamente o que procurou. Achar um sinal
+significa que a peça *toca* no ponto, não que o enfrentou bem; não achar é
+convite a conferir, não acusação de erro. A escolha é deliberada: o advogado
+precisa poder auditar por que o relatório disse o que disse, e uma lista de
+termos é verificável — um modelo, não.
+
+O casamento é por fronteira de palavra, não substring. No primeiro teste
+`art 20` casou com "art. 203 da Constituição" e declarou coberto justamente o
+eixo que a peça ignorava — o pior erro possível aqui.
+
 ## Limite honesto
 
 A ficha descreve o que foi decidido, não o que deve ser. É amostra
