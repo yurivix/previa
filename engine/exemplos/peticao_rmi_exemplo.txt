@@ -1,0 +1,22 @@
+[PEÇA FICTÍCIA — fixture de teste do auditor, com tese deliberadamente
+prejudicada, para exercitar o alerta inverso.]
+
+EXCELENTÍSSIMO SENHOR DOUTOR JUIZ FEDERAL DO JUIZADO ESPECIAL FEDERAL DE VITÓRIA/ES
+
+BELTRANO DE TAL, aposentado, vem propor AÇÃO DE REVISÃO DE BENEFÍCIO
+PREVIDENCIÁRIO em face do INSS.
+
+O autor teve seu benefício concedido em 2010, com renda mensal inicial
+calculada apenas sobre os salários de contribuição posteriores a julho de
+1994, nos termos do art. 3º da Lei 9.876/99.
+
+Ocorre que o cálculo lhe é desfavorável. Pretende o autor a aplicação da
+chamada revisão da vida toda, com a consideração de todos os salários de
+contribuição do período contributivo, inclusive os anteriores a julho de
+1994, o que lhe garantiria renda mensal inicial superior.
+
+Requer a procedência do pedido para revisar a RMI e condenar o INSS ao
+pagamento das diferenças vencidas.
+
+Dá-se à causa o valor de R$ 40.000,00.
+Nestes termos, pede deferimento.

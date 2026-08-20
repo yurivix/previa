@@ -1,0 +1,2 @@
+# Estagios 1-6 rodam so com a stdlib. Isto e' so para o estagio 7 (excel.py).
+openpyxl>=3.1
