@@ -1,0 +1,147 @@
+{
+  "_leia": "Base de respostas do checklist. As objecoes e os percentuais sao medidos; as PROVIDENCIAS abaixo sao juizo juridico e nascem como 'rascunho'. Revise e troque status para 'validado' — o checklist marca visualmente o que ainda nao foi revisado.",
+  "eixos": [
+    {
+      "id": "laudo-particular",
+      "titulo": "O laudo particular não vence o pericial (Enunciado 8 das TR/ES)",
+      "tipo": "prova",
+      "status": "rascunho",
+      "padroes": [
+        "prova unilateral",
+        "prevalecer sobre o particular",
+        "divergencia de opinioes",
+        "enunciado 8",
+        "enunciado n 8",
+        "enunciado 08",
+        "mero parecer de assistente"
+      ],
+      "momento": "Da nomeação do perito até 15 dias após a juntada do laudo. Depois disso, acabou.",
+      "providencias": [
+        "Apresentar quesitos complementares dirigidos à atividade habitual concreta, não à doença em abstrato.",
+        "Indicar assistente técnico para acompanhar o ato pericial (art. 465, §1º, II, CPC).",
+        "Impugnar o laudo com pedido de esclarecimento fundamentado (art. 477, §2º, CPC) — impugnação genérica não sustenta.",
+        "Não estruturar a tese sobre o laudo particular: ele entra como reforço, nunca como prova principal."
+      ]
+    },
+    {
+      "id": "doenca-nao-e-incapacidade",
+      "titulo": "Doença comprovada não é incapacidade comprovada",
+      "tipo": "prova",
+      "status": "rascunho",
+      "padroes": [
+        "nao basta ao segurado comprovar estar doente",
+        "nao basta ao requerente comprovar estar doente",
+        "alteracoes que impecam o desempenho das funcoes",
+        "falta portanto pelo menos um dos requisitos"
+      ],
+      "momento": "Petição inicial e quesitos.",
+      "providencias": [
+        "Descrever a atividade habitual de forma concreta: CBO, PPP, CTPS, contrato, declaração do empregador, rotina real de esforço.",
+        "Correlacionar explicitamente cada limitação do laudo com uma exigência da função.",
+        "Formular quesito que pergunte sobre a atividade específica exercida, não sobre capacidade laborativa genérica."
+      ]
+    },
+    {
+      "id": "periodo-preterito",
+      "titulo": "Incapacidade pretérita e sequela consolidada não foram pedidas",
+      "tipo": "pedido",
+      "status": "rascunho",
+      "momento": "Petição inicial (pedido) e quesitos.",
+      "padroes": [
+        "houve incapacidade preterita",
+        "sequela consolidada decorrente de acidente"
+      ],
+      "providencias": [
+        "Pedido subsidiário de restabelecimento por período determinado, entre a cessação/DER e a data de recuperação estimada — 30,7% dos casos com laudo 'sem incapacidade atual' ainda são procedentes por essa via.",
+        "Pedido subsidiário de auxílio-acidente quando houver sequela consolidada que reduza a capacidade.",
+        "Quesitar a DII e o termo final do período de incapacidade, mesmo quando não há incapacidade atual."
+      ]
+    },
+    {
+      "id": "incapacidade-definitiva",
+      "titulo": "Incapacidade não é definitiva (nega a aposentadoria, não o auxílio)",
+      "tipo": "pedido",
+      "status": "rascunho",
+      "momento": "Petição inicial e quesitos.",
+      "padroes": [
+        "nao ficou comprovada a incapacidade definitiva",
+        "nao tem direito a aposentadoria por incapacidade permanente",
+        "alternativas terapeuticas"
+      ],
+      "providencias": [
+        "Cumular desde a inicial: aposentadoria por incapacidade permanente e, subsidiariamente, auxílio por incapacidade temporária.",
+        "Para a permanente, instruir o esgotamento terapêutico e a irreversibilidade — enquanto houver tratamento disponível, o juízo trata como temporária.",
+        "Trazer idade, escolaridade e histórico laboral para a análise de reinserção no mercado (Súmula 47 da TNU)."
+      ]
+    },
+    {
+      "id": "reducao-capacidade",
+      "titulo": "Redução da capacidade não comprovada (auxílio-acidente)",
+      "tipo": "prova",
+      "status": "rascunho",
+      "momento": "Quesitos e impugnação ao laudo.",
+      "padroes": [
+        "nao ficou comprovada a reducao da capacidade"
+      ],
+      "providencias": [
+        "Quesitar expressamente se a sequela é consolidada e se reduz a capacidade para a atividade habitualmente exercida.",
+        "Documentar a atividade anterior ao acidente e o esforço que ela exige, para que a redução seja aferível."
+      ]
+    },
+    {
+      "id": "bpc-impedimento",
+      "titulo": "BPC: o critério é impedimento e barreiras, não doença",
+      "tipo": "prova",
+      "status": "rascunho",
+      "momento": "Petição inicial e perícia (médica e social).",
+      "padroes": [
+        "nao ha prova de que a parte autora possua impedimentos",
+        "impedimentos que impliquem obstrucao",
+        "limito o julgamento de improcedencia",
+        "enquadre como deficiencia",
+        "ausencia de patologia"
+      ],
+      "providencias": [
+        "Instruir as barreiras concretas: escolaridade, histórico laboral, transporte, rede de apoio, acesso a tratamento.",
+        "Comprovar o prazo: impedimento de longo prazo exige efeitos por pelo menos 2 anos (art. 20, §10, Lei 8.742/93).",
+        "Requerer estudo social e quesitar o perito sobre participação social, não apenas sobre capacidade laborativa.",
+        "A conclusão do laudo médico não discrimina resultado neste assunto (lift 0,99): investir a instrução no eixo social."
+      ]
+    },
+    {
+      "id": "vida-toda-tema-1102",
+      "titulo": "Revisão da vida toda: tese prejudicada pelo Tema 1102 do STF",
+      "tipo": "triagem",
+      "status": "rascunho",
+      "momento": "Antes de ajuizar. Nos processos em curso, avaliar desistência.",
+      "padroes": [
+        "tema 1102",
+        "revisao da vida toda",
+        "lei n 9876 99",
+        "lei n 9 876 99",
+        "fator previdenciario"
+      ],
+      "providencias": [
+        "Não é caso de instrução: nenhuma prova reverte. Metade das derrotas em RMI equivalência é este bloco.",
+        "Triar a carteira por esse fundamento e separar o que ainda comporta outra tese de revisão (RMI por outro critério, tempo especial, salários não computados).",
+        "Reavaliar o custo de manter processos em curso apoiados exclusivamente nessa tese."
+      ]
+    },
+    {
+      "id": "bpc-miserabilidade",
+      "titulo": "BPC: o caso morreu antes de chegar à renda",
+      "tipo": "reforco",
+      "status": "rascunho",
+      "momento": "Petição inicial — mas a prioridade da instrução é a deficiência.",
+      "padroes": [
+        "requisito da miserabilidade"
+      ],
+      "providencias": [
+        "Quando esta frase aparece, o juízo declarou que sequer examinaria a renda: o pedido caiu no requisito da deficiência. Ler junto com o item de impedimento e barreiras.",
+        "Ainda assim instruir a renda desde a inicial: CadÚnico atualizado, composição familiar, deduções de despesa médica continuada.",
+        "Inscrição no Bolsa Família aparece em 55% das vitórias contra 19% das derrotas — juntar quando houver.",
+        "Enfrentar o critério do decreto/portaria vigente na data do requerimento administrativo, não na do ajuizamento."
+      ]
+    }
+  ]
+}
