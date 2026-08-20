@@ -14,19 +14,23 @@ from importlib import import_module
 
 import checklist
 import coorte
+import excel
 import ficha
 import padroes
 import taxas
 import termos
 
 
-def rodar(origem_id: str, assunto: str, desde: str | None, ate: str | None) -> str:
+def rodar(origem_id: str, assunto: str, desde: str | None,
+          ate: str | None, com_excel: bool = False) -> str:
     fid = coorte.executar(origem_id, assunto, desde, ate)
     termos.executar(fid)
     padroes.executar(fid)
     taxas.executar(fid)
     ficha.executar(fid)
     checklist.executar(fid)
+    if com_excel:
+        excel.executar(fid)
     return fid
 
 
@@ -37,6 +41,8 @@ def main() -> None:
     p.add_argument("--todos", action="store_true")
     p.add_argument("--minimo", type=int, default=300,
                    help="amostra minima do assunto quando se usa --todos")
+    p.add_argument("--excel", action="store_true",
+                   help="tambem gera a planilha (requer openpyxl)")
     p.add_argument("--desde")
     p.add_argument("--ate")
     a = p.parse_args()
@@ -52,9 +58,12 @@ def main() -> None:
     for assunto in alvos:
         print(f"\n=== {assunto} ===")
         try:
-            rodar(a.origem, assunto, a.desde, a.ate)
+            rodar(a.origem, assunto, a.desde, a.ate, a.excel)
         except SystemExit as e:
             print(f"  pulado: {e}")
+
+    if a.excel and a.todos:
+        excel.panorama()
 
 
 if __name__ == "__main__":

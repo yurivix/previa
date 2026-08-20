@@ -22,7 +22,7 @@ termos não toca em taxas; recalcular padrões não recoleta a coorte.
 | 4b. auditoria | `auditoria.py` | `coorte` + texto | — (saída para humano) |
 | 5. ficha | `ficha.py` | tudo acima | `.md` em `O:\entregas\previa\fichas` |
 
-`pipeline.py` só encadeia os cinco.
+`pipeline.py` só encadeia os seis primeiros; `excel.py` roda à parte (ou junto, com `--excel`).
 
 ## Onde ficam os dados
 
